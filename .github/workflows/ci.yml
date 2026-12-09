@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: ShellCheck and bash -n
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ShellCheck if the runner has none
+        run: command -v shellcheck || (sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck)
+
+      - name: Built files match src/
+        run: bash tools/build.sh --check
+
+      - name: bash -n on every script
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            if bash -n "$f"; then echo "ok   $f"; else echo "FAIL $f"; status=1; fi
+          done < <(find . -name '*.sh' -not -path './.git/*' -print0 | sort -z)
+          exit "$status"
+
+      - name: ShellCheck on every script
+        run: |
+          shellcheck --version
+          find . -name '*.sh' -not -path './.git/*' -print0 | sort -z | xargs -0 shellcheck
+
+      - name: The commands that change nothing
+        run: |
+          bash velo-apps.sh version
+          bash velo-apps.sh help
+          bash velo-apps.sh list
+          bash apps/wordpress.sh --help

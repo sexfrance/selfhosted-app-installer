@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="selfhosted-app-installer: One-command self-hosted app installer" width="100%"></p>
+
 # selfhosted-app-installer
 
 [![CI](https://github.com/sexfrance/selfhosted-app-installer/actions/workflows/ci.yml/badge.svg)](https://github.com/sexfrance/selfhosted-app-installer/actions/workflows/ci.yml)
@@ -23,6 +25,8 @@ On your server, as root:
 ```bash
 curl -sL https://velordp.cloud/apps.sh | bash
 ```
+
+<p align="center"><img src="assets/demo.png" alt="selfhosted-app-installer example" width="90%"></p>
 
 Not root? Put `sudo` in front of `bash`. A menu opens: pick an app, answer
 one or two optional questions (a domain, your e-mail), and wait a few
